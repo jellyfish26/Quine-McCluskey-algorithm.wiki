@@ -1,4 +1,4 @@
-Welcome to the Quinn-Makraski-method wiki!
+Welcome to the Quine-McCluskey-algorithm wiki!
 
 # First
 Generate truth table from logical expression.  
@@ -23,3 +23,6 @@ Example：\~D\~CBA + \~D\~CB\~A + \~DC\~B\~A + \~DC\~BA + DCBA + DCB\~A
 |   1   | 1 | 0 | 1 |    0   |   13   |
 |   1   | 1 | 1 | 0 |    1   |   14   |
 |   1   | 1 | 1 | 1 |    1   |   15   |
+
+# Second 
+The truth table is classified by the number of 1.
