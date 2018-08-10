@@ -45,10 +45,14 @@ Next
 |   -   | 0 | 1 | - |    1   |      1      |  true   | 2,3,10,11 |
 
 # Forth
-Require　Mandatory term.
+Require　mandatory term.
 
 |      | 2 | 3 | 4 | 5 | 10 | 11 | Required |
 |:----:|:-:|:-:|:-:|:-:|:--:|:--:|:--------:|
 | 010- |   |   | x | x |    |    |   true   |
 | -01- | x | x |   |   |  x |  x |   true   |
 
+There may be cases where there are selection terms, but selection terms are calculated using different functions.
+
+## Estimated calculation amount
+o(3^N)
