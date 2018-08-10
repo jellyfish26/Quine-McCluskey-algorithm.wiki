@@ -2,7 +2,7 @@ Welcome to the Quine-McCluskey-algorithm wiki!
 
 # First
 Generate truth table from logical expression.  
-Example：\~D\~CBA + \~D\~CB\~A + \~DC\~B\~A + \~DC\~BA + DCBA + DCB\~A
+Example：\~D\~CBA + \~D\~CB\~A + \~DC\~B\~A + \~DC\~BA + D\~CBA + D\~CB\~A
 
 | input |   |   |   | output | number |
 |:-----:|:-:|:-:|:-:|:------:|:------:|
@@ -11,18 +11,43 @@ Example：\~D\~CBA + \~D\~CB\~A + \~DC\~B\~A + \~DC\~BA + DCBA + DCB\~A
 |   0   | 0 | 1 | 1 |    1   |    3   |
 |   0   | 1 | 0 | 0 |    1   |    4   |
 |   0   | 1 | 0 | 1 |    1   |    5   |
-|   1   | 1 | 1 | 0 |    1   |   14   |
-|   1   | 1 | 1 | 1 |    1   |   15   |
+|   1   | 0 | 1 | 0 |    1   |   10   |
+|   1   | 0 | 1 | 1 |    1   |   11   |
 
 # Second 
 The truth table is classified by the number of 1.
   
-| input |   |   |   | output |    label    |
-|:-----:|:-:|:-:|:-:|:------:|:-----------:|
-|   D   | C | B | A |        | number of 1 |
-|   0   | 0 | 1 | 0 |    1   |      1      |
-|   0   | 1 | 0 | 0 |    1   |      1      |
-|   0   | 0 | 1 | 1 |    1   |      2      |
-|   0   | 1 | 0 | 1 |    1   |      2      |
-|   1   | 1 | 1 | 0 |    1   |      3      |
-|   1   | 1 | 1 | 1 |    1   |      4      |
+| input |   |   |   | output |    label    | minimum | number |
+|:-----:|:-:|:-:|:-:|:------:|:-----------:|:-------:|:------:|
+|   D   | C | B | A |        | number of 1 |         |        |
+|   0   | 0 | 1 | 0 |    1   |      1      |  false  |    2   |
+|   0   | 1 | 0 | 0 |    1   |      1      |  false  |    4   |
+|   0   | 0 | 1 | 1 |    1   |      2      |  false  |    3   |
+|   0   | 1 | 0 | 1 |    1   |      2      |  false  |    5   |
+|   1   | 0 | 1 | 0 |    1   |      2      |  false  |   10   |
+|   1   | 0 | 1 | 1 |    1   |      3      |  false  |   11   |
+
+# Third (Roop)
+Compare minimal terms together.  
+
+| input |   |   |   | output |    label    | minimum | number |
+|:-----:|:-:|:-:|:-:|:------:|:-----------:|:-------:|:------:|
+|   D   | C | B | A |        | number of 1 |         |        |
+|   0   | 0 | 1 | - |    1   |      1      |  false  |   2,3  |
+|   0   | 1 | 0 | - |    1   |      1      |  true   |   4,5  |
+|   1   | 0 | 1 | - |    1   |      2      |  false  |  10,11 |
+
+Next  
+
+| input |   |   |   | output |    label    | minimum |   number  |
+|:-----:|:-:|:-:|:-:|:------:|:-----------:|:-------:|:---------:|
+|   D   | C | B | A |        | number of 1 |         |           |
+|   -   | 0 | 1 | - |    1   |      1      |  true   | 2,3,10,11 |
+
+# Forth
+Require　Mandatory term.
+
+|      | 2 | 3 | 4 | 5 | 10 | 11 | Required |
+|:----:|:-:|:-:|:-:|:-:|:--:|:--:|:--------:|
+| 010- |   |   | x | x |    |    |   true   |
+| -01- | x | x |   |   |  x |  x |   true   |
