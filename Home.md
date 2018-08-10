@@ -55,4 +55,4 @@ Require　mandatory term.
 There may be cases where there are selection terms, but selection terms are calculated using different functions.
 
 ## Estimated calculation amount
-o(3^N)
+O(3^N)
